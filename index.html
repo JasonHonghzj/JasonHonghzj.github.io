@@ -235,6 +235,17 @@
         </div>
 
         <div class="project-grid" id="project-grid">
+          <article class="project-card project-card--mist reveal" data-project-category="data-analytics">
+            <div class="project-topline"><span>Transit Analytics &amp; Geospatial Data</span></div>
+            <img class="project-cover" src="assets/projects/mbta-shutdown-cover.png" alt="MBTA Shutdown Atlas filtered to the Green Line B branch, with a network map, segment rankings, and monthly disruption counts." width="1567" height="1026" loading="lazy" decoding="async" />
+            <div class="project-copy">
+              <h3>Boston MBTA Shutdown Analysis</h3>
+              <p>An interactive atlas of Boston subway shutdowns and speed restrictions, with segment rankings and comparisons of service before and after reopening.</p>
+              <ul><li>Python</li><li>JavaScript</li><li>Leaflet</li></ul>
+              <button class="project-link" type="button" data-project-dialog="project-mbta-shutdown">View Project <span aria-hidden="true">→</span></button>
+            </div>
+          </article>
+
           <article class="project-card project-card--peach reveal" data-project-category="data-analytics">
             <div class="project-topline"><span>Marketing Analytics &amp; Experimentation</span></div>
             <img class="project-cover" src="assets/projects/marketing-causal-analytics-cover.webp" alt="AI-generated concept image of a promotional clothing email and an experiment chart on a laptop." width="1536" height="1024" loading="lazy" decoding="async" />
@@ -619,6 +630,71 @@
           <footer class="project-detail__actions">
             <a class="project-action project-action--code" href="https://github.com/JasonHonghzj/inventory-optimization" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.9c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 0 1.6 1.1 1.6 1.1.9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5A3.9 3.9 0 0 1 6.7 8.7c-.1-.3-.5-1.3.1-2.7 0 0 .9-.3 2.8 1.1a9.6 9.6 0 0 1 5.1 0c2-1.4 2.8-1.1 2.8-1.1.6 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.8-4.7 5.1.4.3.7 1 .7 2V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg><span>View Code</span><span aria-hidden="true">↗</span></a>
             <a class="project-action" href="https://github.com/JasonHonghzj/inventory-optimization/blob/main/docs/inventory-optimization-brief.pdf" target="_blank" rel="noopener noreferrer">Project Brief (PDF) <span aria-hidden="true">↗</span></a>
+            <button class="project-action" type="button" data-close-dialog data-back-projects><span aria-hidden="true">←</span> Back to Projects</button>
+          </footer>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="project-dialog" id="project-mbta-shutdown" aria-labelledby="project-mbta-shutdown-title">
+      <div class="project-dialog__shell">
+        <button class="project-dialog__close" type="button" aria-label="Close project details" data-close-dialog>Close <span aria-hidden="true">×</span></button>
+        <div class="project-detail">
+          <header class="project-detail__header">
+            <p class="project-detail__eyebrow">Transit Analytics &amp; Geospatial Data</p>
+            <h2 id="project-mbta-shutdown-title">Boston MBTA Shutdown Analysis</h2>
+            <p class="project-detail__intro">The MBTA Shutdown Atlas maps where Boston subway service was disrupted, how long closures lasted, and what changed in travel times and headways after reopening.</p>
+            <div class="project-detail__meta">
+              <div><span>Data coverage</span><strong>January 2023 to December 2026</strong></div>
+              <div><span>Skills</span><strong>Python, JavaScript, Leaflet, Geospatial Analysis, GTFS</strong></div>
+            </div>
+          </header>
+          <section class="project-gallery" aria-labelledby="mbta-shutdown-gallery-title">
+            <h3 id="mbta-shutdown-gallery-title">Atlas Screenshots</h3>
+            <figure class="project-poster">
+              <a class="project-poster__link" href="assets/projects/mbta-shutdown-results.png" target="_blank" rel="noopener noreferrer" aria-label="Open the Disruption Evidence and Results screenshot at full size">
+                <img src="assets/projects/mbta-shutdown-results.png" alt="Source alerts, segment rankings by shutdowns, closure hours and slow-zone days, and a table of before-and-after service comparisons." width="1490" height="1022" loading="lazy" decoding="async" />
+              </a>
+              <figcaption><strong>Disruption Evidence and Results</strong><span>Service alerts, segment rankings, and reopening comparisons</span></figcaption>
+            </figure>
+            <figure class="project-poster">
+              <a class="project-poster__link" href="assets/projects/mbta-shutdown-sources.png" target="_blank" rel="noopener noreferrer" aria-label="Open the Data Quality and Sources screenshot at full size">
+                <img src="assets/projects/mbta-shutdown-sources.png" alt="Atlas tables showing reopening comparisons, data-quality checks, source date ranges, and CSV downloads." width="1435" height="932" loading="lazy" decoding="async" />
+              </a>
+              <figcaption><strong>Data Quality and Sources</strong><span>Coverage by source, data-quality checks, and CSV exports</span></figcaption>
+            </figure>
+          </section>
+          <section class="project-detail__panel">
+            <h3>Project Overview &amp; Description</h3>
+            <p>After encountering subway shutdowns around exams and Halloween, I built an atlas that maps MBTA service alerts and track speed restrictions to historical station-to-station segments. The snapshot spans January 1, 2023 to December 6, 2026 across the Red, Orange, Blue, and Green lines.</p>
+          </section>
+          <section class="project-detail__panel">
+            <h3>Objective</h3>
+            <p>Identify where shutdowns were most frequent, where closure hours and slow-zone days accumulated, and how observed travel times and headways changed after service resumed.</p>
+          </section>
+          <section class="project-detail__panel">
+            <h3>Approach</h3>
+            <ul>
+              <li>Use Python to consolidate MBTA LAMP alerts, match them to historical GTFS segments, and combine overlapping closure intervals. Cross-check planned disruptions against the TransitMatters Shutdown Tracker.</li>
+              <li>Build a Leaflet map for filtering events, comparing individual segments or corridors, inspecting source alerts, and exporting filtered CSVs.</li>
+              <li>Compare observed travel times and headways by segment and direction, matching weekdays and two-hour windows within 28 days on either side of a shutdown.</li>
+            </ul>
+          </section>
+          <section class="project-detail__panel">
+            <h3>Results &amp; Key Findings</h3>
+            <ul>
+              <li>The snapshot includes 810 shutdown and station closure events, 121 station-to-station segments, and 759 speed restriction reports.</li>
+              <li>Haymarket–Government Center on the Green Line recorded the most closure hours (4,569.4). JFK/UMass–North Quincy on the Red Line recorded the most slow-zone days (762).</li>
+              <li>Of the 725 shutdowns assigned to a segment, 200 (27.6%) met the reopening comparison criteria. Changes in travel time and headway varied across events and directions.</li>
+            </ul>
+          </section>
+          <section class="project-detail__panel">
+            <h3>Impact &amp; Conclusion</h3>
+            <p>Readers can trace segment rankings back to individual alerts and inspect source coverage before comparing routes. The reopening comparisons describe observed changes. Estimating the effect of construction would require a separate study design.</p>
+          </section>
+          <footer class="project-detail__actions">
+            <a class="project-action project-action--code" href="https://github.com/JasonHonghzj/mbta-shutdown-atlas" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.9c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 0 1.6 1.1 1.6 1.1.9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.7-1.4-2.2-.3-4.6-1.1-4.6-5A3.9 3.9 0 0 1 6.7 8.7c-.1-.3-.5-1.3.1-2.7 0 0 .9-.3 2.8 1.1a9.6 9.6 0 0 1 5.1 0c2-1.4 2.8-1.1 2.8-1.1.6 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1.1 2.8c0 3.9-2.4 4.8-4.7 5.1.4.3.7 1 .7 2V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg><span>View Code</span><span aria-hidden="true">↗</span></a>
+            <a class="project-action" href="https://github.com/JasonHonghzj/mbta-shutdown-atlas/blob/main/web/data/summary.md" target="_blank" rel="noopener noreferrer"><span>Results Summary (<span lang="zh-Hant">繁體中文</span>)</span> <span aria-hidden="true">↗</span></a>
             <button class="project-action" type="button" data-close-dialog data-back-projects><span aria-hidden="true">←</span> Back to Projects</button>
           </footer>
         </div>
