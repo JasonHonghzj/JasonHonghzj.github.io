@@ -104,7 +104,10 @@ if (projectFilters) {
   buttons.forEach((button) => {
     const category = button.dataset.projectFilter;
     const label = button.textContent.trim();
-    const matchingCards = cards.filter((card) => category === "all" || card.dataset.projectCategory === category);
+    const matchingCards = cards.filter((card) =>
+      category === "all" || card.dataset.projectCategories?.split(/\s+/).includes(category)
+    );
+    const resultCount = `${matchingCards.length} ${matchingCards.length === 1 ? "project" : "projects"}`;
     button.querySelector(".project-filter__count").textContent = matchingCards.length;
 
     button.addEventListener("click", () => {
@@ -115,8 +118,8 @@ if (projectFilters) {
         card.hidden = !matchingCards.includes(card);
       });
       status.textContent = category === "all"
-        ? `Showing all ${matchingCards.length} projects.`
-        : `Showing ${matchingCards.length} projects in ${label}.`;
+        ? `Showing all ${resultCount}.`
+        : `Showing ${resultCount} in ${label}.`;
     });
   });
 

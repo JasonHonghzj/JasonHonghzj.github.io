@@ -1412,6 +1412,10 @@ h2 {
   border-top: 1px solid var(--line);
 }
 
+.project-detail__meta--with-data {
+  grid-template-columns: minmax(0, 0.65fr) minmax(0, 1fr) minmax(0, 1.6fr);
+}
+
 .project-detail__meta span,
 .project-detail__meta strong {
   display: block;

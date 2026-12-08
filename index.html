@@ -27,8 +27,8 @@
       href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:ital,wght@1,400&family=Outfit:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=d9e7281793c5" />
-    <script src="script.js?v=5e2e12beefc9" defer></script>
+    <link rel="stylesheet" href="styles.css?v=fd3228fe5076" />
+    <script src="script.js?v=80f71a1d38ab" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -230,12 +230,16 @@
             <button class="project-filter" type="button" data-project-filter="machine-learning" aria-pressed="false" aria-controls="project-grid">Machine Learning <span class="project-filter__count"></span></button>
             <button class="project-filter" type="button" data-project-filter="data-analytics" aria-pressed="false" aria-controls="project-grid">Data &amp; Analytics <span class="project-filter__count"></span></button>
             <button class="project-filter" type="button" data-project-filter="tools-applications" aria-pressed="false" aria-controls="project-grid">Tools &amp; Applications <span class="project-filter__count"></span></button>
+            <button class="project-filter" type="button" data-project-filter="data-engineering" aria-pressed="false" aria-controls="project-grid">Data Engineering <span class="project-filter__count"></span></button>
+            <button class="project-filter" type="button" data-project-filter="urban-mobility" aria-pressed="false" aria-controls="project-grid">Urban Mobility <span class="project-filter__count"></span></button>
+            <button class="project-filter" type="button" data-project-filter="experimentation" aria-pressed="false" aria-controls="project-grid">Experimentation <span class="project-filter__count"></span></button>
+            <button class="project-filter" type="button" data-project-filter="supply-chain-operations" aria-pressed="false" aria-controls="project-grid">Supply Chain &amp; Operations <span class="project-filter__count"></span></button>
             <p class="project-filter-status" role="status"></p>
           </div>
         </div>
 
         <div class="project-grid" id="project-grid">
-          <article class="project-card project-card--mist reveal" data-project-category="data-analytics">
+          <article class="project-card project-card--mist reveal" data-project-categories="data-analytics data-engineering urban-mobility">
             <div class="project-topline"><span>Transit Analytics &amp; Geospatial Data</span></div>
             <img class="project-cover" src="assets/projects/mbta-shutdown-cover.png" alt="MBTA Shutdown Atlas filtered to the Green Line B branch, with a network map, segment rankings, and monthly disruption counts." width="1567" height="1026" loading="lazy" decoding="async" />
             <div class="project-copy">
@@ -246,7 +250,7 @@
             </div>
           </article>
 
-          <article class="project-card project-card--peach reveal" data-project-category="data-analytics">
+          <article class="project-card project-card--peach reveal" data-project-categories="data-analytics experimentation">
             <div class="project-topline"><span>Marketing Analytics &amp; Experimentation</span></div>
             <img class="project-cover" src="assets/projects/marketing-causal-analytics-cover.webp" alt="AI-generated concept image of a promotional clothing email and an experiment chart on a laptop." width="1536" height="1024" loading="lazy" decoding="async" />
             <div class="project-copy">
@@ -257,8 +261,8 @@
             </div>
           </article>
 
-          <article class="project-card project-card--sage reveal" data-project-category="data-analytics">
-            <div class="project-topline"><span>Demand Forecasting &amp; Operations Research</span></div>
+          <article class="project-card project-card--sage reveal" data-project-categories="data-analytics supply-chain-operations">
+            <div class="project-topline"><span>Supply Chain Analytics &amp; Operations Strategy</span></div>
             <img class="project-cover" src="assets/projects/inventory-optimization-cover.webp" alt="AI-generated concept: a barcode scanner and open cartons on a retail stockroom packing table." width="1536" height="1024" loading="lazy" decoding="async" />
             <div class="project-copy">
               <h3>Inventory Optimization</h3>
@@ -268,7 +272,7 @@
             </div>
           </article>
 
-          <article class="project-card project-card--mist reveal" data-project-category="data-analytics">
+          <article class="project-card project-card--mist reveal" data-project-categories="data-analytics data-engineering urban-mobility">
             <div class="project-topline"><span>Data Engineering &amp; Urban Mobility</span></div>
             <img class="project-cover" src="assets/projects/nyc-taxi-cover.jpg" alt="A yellow taxi crosses a Manhattan intersection lined with tall buildings." width="4201" height="2790" loading="lazy" decoding="async" />
             <div class="project-copy">
@@ -279,7 +283,7 @@
             </div>
           </article>
 
-          <article class="project-card project-card--sage reveal" data-project-category="tools-applications">
+          <article class="project-card project-card--sage reveal" data-project-categories="tools-applications">
             <div class="project-topline"><span>Research Discovery &amp; Evidence Analysis</span></div>
             <img class="project-cover project-cover--researchbridge" src="assets/projects/research-bridge-v2.png" alt="Research Bridge concept illustration: explore papers, inspect method and cue associations, compare papers, and check literal text in selected source abstracts." width="1672" height="941" loading="lazy" decoding="async" />
             <div class="project-copy">
@@ -290,7 +294,7 @@
             </div>
           </article>
 
-          <article class="project-card project-card--lavender reveal" data-project-category="data-analytics">
+          <article class="project-card project-card--lavender reveal" data-project-categories="data-analytics data-engineering machine-learning">
             <div class="project-topline"><span>Data Engineering &amp; Applied ML</span></div>
             <img class="project-cover" src="assets/projects/epidemic-engine-cover-v3.png" alt="AI-generated concept: a synthetic epidemic analytics workspace with regional indicators, SQL tables, capacity signals, and anomaly analysis." width="1536" height="1024" loading="lazy" decoding="async" />
             <div class="project-copy">
@@ -301,7 +305,7 @@
             </div>
           </article>
 
-          <article class="project-card project-card--peach reveal" data-project-category="data-analytics" data-delay="80">
+          <article class="project-card project-card--peach reveal" data-project-categories="data-analytics" data-delay="80">
             <div class="project-topline"><span>Legal Data Analytics</span></div>
             <img class="project-cover" src="assets/projects/medical-realistic.png" alt="AI-generated concept: court-filing and medical-debt text analysis at a research workstation." width="1536" height="1024" loading="lazy" decoding="async" />
             <div class="project-copy">
@@ -312,7 +316,7 @@
             </div>
           </article>
 
-          <article class="project-card project-card--sage reveal" data-project-category="machine-learning">
+          <article class="project-card project-card--sage reveal" data-project-categories="machine-learning">
             <div class="project-topline"><span>Healthcare Machine Learning</span></div>
             <img class="project-cover" src="assets/projects/stroke-realistic.png" alt="AI-generated concept: symptom-data heatmap, patient clusters, and prediction evaluation on a health analytics monitor." width="1536" height="1024" loading="lazy" decoding="async" />
             <div class="project-copy">
@@ -323,7 +327,7 @@
             </div>
           </article>
 
-          <article class="project-card project-card--mist reveal" data-project-category="data-analytics">
+          <article class="project-card project-card--mist reveal" data-project-categories="data-analytics">
             <div class="project-topline"><span>Quantitative Finance</span></div>
             <img class="project-cover" src="assets/projects/portfolio-realistic.png" alt="AI-generated concept: quantitative equity research with allocation weights and risk–return analysis." width="1536" height="1024" loading="lazy" decoding="async" />
             <div class="project-copy">
@@ -334,7 +338,7 @@
             </div>
           </article>
 
-          <article class="project-card project-card--lavender reveal" data-project-category="machine-learning">
+          <article class="project-card project-card--lavender reveal" data-project-categories="machine-learning">
             <div class="project-topline"><span>Deep Learning · Sequence Modeling</span></div>
             <img class="project-cover" src="assets/projects/transformer-realistic.png" alt="AI-generated concept: arithmetic token sequences and an attention matrix on a deep-learning workstation." width="1536" height="1024" loading="lazy" decoding="async" />
             <div class="project-copy">
@@ -345,7 +349,7 @@
             </div>
           </article>
 
-          <article class="project-card project-card--sage reveal" data-project-category="machine-learning">
+          <article class="project-card project-card--sage reveal" data-project-categories="machine-learning">
             <div class="project-topline"><span>Deep Learning · Computer Vision</span></div>
             <img class="project-cover" src="assets/projects/butterfly-realistic.png" alt="AI-generated concept: detailed butterfly photographs and computer-vision feature analysis." width="1536" height="1024" loading="lazy" decoding="async" />
             <div class="project-copy">
@@ -356,7 +360,7 @@
             </div>
           </article>
 
-          <article class="project-card project-card--peach reveal" data-project-category="tools-applications">
+          <article class="project-card project-card--peach reveal" data-project-categories="tools-applications">
             <div class="project-topline"><span>Side Project · Scheduling</span></div>
             <img class="project-cover" src="assets/projects/mahjong-realistic.png" alt="AI-generated concept: real Mahjong tiles beside a tournament scheduling interface." width="1536" height="1024" loading="lazy" decoding="async" />
             <div class="project-copy">
@@ -508,8 +512,8 @@
             <h2 id="project-marketing-causal-analytics-title">Marketing Causal Analytics</h2>
             <p class="project-detail__intro">How many customers bought because they received a promotional email? This analysis compares two email campaigns with a randomized no-email control group.</p>
             <div class="project-detail__meta">
-              <div><span>Timeline</span><strong class="project-term">November 2026</strong></div>
-              <div><span>Skills</span><strong>Python, pandas, SQLite, Causal Inference, Tableau</strong></div>
+              <div><span>Timeline</span><strong class="project-term">Fall 2026</strong></div>
+              <div><span>Skills</span><strong>Python, pandas, SQLite, Tableau, Randomized Experiment Design, Causal Inference, Hypothesis Testing</strong></div>
             </div>
           </header>
           <section class="project-detail__panel">
@@ -565,12 +569,13 @@
         <button class="project-dialog__close" type="button" aria-label="Close project details" data-close-dialog>Close <span aria-hidden="true">×</span></button>
         <div class="project-detail">
           <header class="project-detail__header">
-            <p class="project-detail__eyebrow">Demand Forecasting &amp; Operations Research</p>
+            <p class="project-detail__eyebrow">Supply Chain Analytics &amp; Operations Strategy</p>
             <h2 id="project-inventory-title">Inventory Optimization</h2>
             <p class="project-detail__intro">A weekly replenishment planner that turns retail transactions into a purchase plan under budget and warehouse capacity limits.</p>
-            <div class="project-detail__meta">
+            <div class="project-detail__meta project-detail__meta--with-data">
+              <div><span>Timeline</span><strong class="project-term">Fall 2026</strong></div>
               <div><span>Data</span><strong>UCI Online Retail</strong></div>
-              <div><span>Skills</span><strong>Python, Pandas, SQLite, XGBoost, OR-Tools, Streamlit</strong></div>
+              <div><span>Skills</span><strong>Python, pandas, SQLite, XGBoost, OR-Tools, Streamlit, Demand Forecasting, Integer Linear Programming</strong></div>
             </div>
           </header>
           <figure class="project-flow" aria-labelledby="inventory-flow-title">
@@ -644,9 +649,10 @@
             <p class="project-detail__eyebrow">Transit Analytics &amp; Geospatial Data</p>
             <h2 id="project-mbta-shutdown-title">Boston MBTA Shutdown Analysis</h2>
             <p class="project-detail__intro">The MBTA Shutdown Atlas maps where Boston subway service was disrupted, how long closures lasted, and what changed in travel times and headways after reopening.</p>
-            <div class="project-detail__meta">
+            <div class="project-detail__meta project-detail__meta--with-data">
+              <div><span>Timeline</span><strong class="project-term">Fall 2026</strong></div>
               <div><span>Data coverage</span><strong>January 2023 to December 2026</strong></div>
-              <div><span>Skills</span><strong>Python, JavaScript, Leaflet, Geospatial Analysis, GTFS</strong></div>
+              <div><span>Skills</span><strong>Python, JavaScript, Leaflet, Geospatial Analysis, GTFS Data Processing, Matched Before-and-After Analysis</strong></div>
             </div>
           </header>
           <section class="project-gallery" aria-labelledby="mbta-shutdown-gallery-title">
@@ -694,7 +700,7 @@
           </section>
           <footer class="project-detail__actions">
             <a class="project-action project-action--code" href="https://github.com/JasonHonghzj/mbta-shutdown-atlas" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.9c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 0 1.6 1.1 1.6 1.1.9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.7-1.4-2.2-.3-4.6-1.1-4.6-5A3.9 3.9 0 0 1 6.7 8.7c-.1-.3-.5-1.3.1-2.7 0 0 .9-.3 2.8 1.1a9.6 9.6 0 0 1 5.1 0c2-1.4 2.8-1.1 2.8-1.1.6 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1.1 2.8c0 3.9-2.4 4.8-4.7 5.1.4.3.7 1 .7 2V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg><span>View Code</span><span aria-hidden="true">↗</span></a>
-            <a class="project-action" href="https://github.com/JasonHonghzj/mbta-shutdown-atlas/blob/main/web/data/summary.md" target="_blank" rel="noopener noreferrer"><span>Results Summary (<span lang="zh-Hant">繁體中文</span>)</span> <span aria-hidden="true">↗</span></a>
+            <a class="project-action" href="https://github.com/JasonHonghzj/mbta-shutdown-atlas/blob/main/web/data/summary.md" target="_blank" rel="noopener noreferrer">Results Summary <span aria-hidden="true">↗</span></a>
             <button class="project-action" type="button" data-close-dialog data-back-projects><span aria-hidden="true">←</span> Back to Projects</button>
           </footer>
         </div>
@@ -711,7 +717,7 @@
             <p class="project-detail__intro">A local analytics pipeline that turns NYC Taxi &amp; Limousine Commission trip records into a dashboard for exploring where and when people ride and what passengers pay.</p>
             <div class="project-detail__meta">
               <div><span>Timeline</span><strong class="project-term">Fall 2026</strong></div>
-              <div><span>Skills</span><strong>Python, PySpark, PostgreSQL, Streamlit, Podman Compose</strong></div>
+              <div><span>Skills</span><strong>Python, PySpark, PostgreSQL, Streamlit, Podman Compose, ETL Pipelines, Data Quality Validation</strong></div>
             </div>
           </header>
           <section class="project-gallery" aria-labelledby="nyc-taxi-gallery-title">
