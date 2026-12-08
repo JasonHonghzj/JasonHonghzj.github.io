@@ -27,7 +27,7 @@
       href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:ital,wght@1,400&family=Outfit:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=fd3228fe5076" />
+    <link rel="stylesheet" href="styles.css?v=6d0959be5c09" />
     <script src="script.js?v=6141c4baf16f" defer></script>
   </head>
   <body>
@@ -646,30 +646,16 @@
             <p class="project-detail__eyebrow">Transit Analytics &amp; Geospatial Data</p>
             <h2 id="project-mbta-shutdown-title">Boston MBTA Shutdown Analysis</h2>
             <p class="project-detail__intro">The MBTA Shutdown Atlas maps where Boston subway service was disrupted, how long closures lasted, and what changed in travel times and headways after reopening.</p>
+            <a class="project-action" href="https://mbta-shutdown-atlas.netlify.app/" target="_blank" rel="noopener noreferrer">Live Demo <span aria-hidden="true">↗</span></a>
             <div class="project-detail__meta project-detail__meta--with-data">
               <div><span>Timeline</span><strong class="project-term">Fall 2026</strong></div>
-              <div><span>Data coverage</span><strong>January 2023 to December 2026</strong></div>
+              <div><span>Analysis snapshot</span><strong>January 2023 to December 2026</strong></div>
               <div><span>Skills</span><strong>Python, JavaScript, Leaflet, Geospatial Analysis, GTFS Data Processing, Matched Before-and-After Analysis</strong></div>
             </div>
           </header>
-          <section class="project-gallery" aria-labelledby="mbta-shutdown-gallery-title">
-            <h3 id="mbta-shutdown-gallery-title">Atlas Screenshots</h3>
-            <figure class="project-poster">
-              <a class="project-poster__link" href="assets/projects/mbta-shutdown-results.png" target="_blank" rel="noopener noreferrer" aria-label="Open the Disruption Evidence and Results screenshot at full size">
-                <img src="assets/projects/mbta-shutdown-results.png" alt="Source alerts, segment rankings by shutdowns, closure hours and slow-zone days, and a table of before-and-after service comparisons." width="1490" height="1022" loading="lazy" decoding="async" />
-              </a>
-              <figcaption><strong>Disruption Evidence and Results</strong><span>Service alerts, segment rankings, and reopening comparisons</span></figcaption>
-            </figure>
-            <figure class="project-poster">
-              <a class="project-poster__link" href="assets/projects/mbta-shutdown-sources.png" target="_blank" rel="noopener noreferrer" aria-label="Open the Data Quality and Sources screenshot at full size">
-                <img src="assets/projects/mbta-shutdown-sources.png" alt="Atlas tables showing reopening comparisons, data-quality checks, source date ranges, and CSV downloads." width="1435" height="932" loading="lazy" decoding="async" />
-              </a>
-              <figcaption><strong>Data Quality and Sources</strong><span>Coverage by source, data-quality checks, and CSV exports</span></figcaption>
-            </figure>
-          </section>
           <section class="project-detail__panel">
             <h3>Project Overview &amp; Description</h3>
-            <p>After encountering subway shutdowns around exams and Halloween, I built an atlas that maps MBTA service alerts and track speed restrictions to historical station-to-station segments. The snapshot spans January 1, 2023 to December 6, 2026 across the Red, Orange, Blue, and Green lines.</p>
+            <p>After encountering subway shutdowns around exams and Halloween, I built an atlas that maps MBTA service alerts and track speed restrictions to historical station-to-station segments. The snapshot spans January 1, 2023 to December 6, 2026 across the Red, Orange, Blue, and Green lines. The live atlas automatically fetches new data each week.</p>
           </section>
           <section class="project-detail__panel">
             <h3>Objective</h3>
@@ -690,6 +676,21 @@
               <li>Haymarket–Government Center on the Green Line recorded the most closure hours (4,569.4). JFK/UMass–North Quincy on the Red Line recorded the most slow-zone days (762).</li>
               <li>Of the 725 shutdowns assigned to a segment, 200 (27.6%) met the reopening comparison criteria. Changes in travel time and headway varied across events and directions.</li>
             </ul>
+          </section>
+          <section class="project-gallery" aria-labelledby="mbta-shutdown-gallery-title">
+            <h3 id="mbta-shutdown-gallery-title">Atlas Screenshots</h3>
+            <figure class="project-poster">
+              <a class="project-poster__link" href="assets/projects/mbta-shutdown-results.png" target="_blank" rel="noopener noreferrer" aria-label="Open the Disruption Evidence and Results screenshot at full size">
+                <img src="assets/projects/mbta-shutdown-results.png" alt="Source alerts, segment rankings by shutdowns, closure hours and slow-zone days, and a table of before-and-after service comparisons." width="1490" height="1022" loading="lazy" decoding="async" />
+              </a>
+              <figcaption><strong>Disruption Evidence and Results</strong><span>Service alerts, segment rankings, and reopening comparisons</span></figcaption>
+            </figure>
+            <figure class="project-poster">
+              <a class="project-poster__link" href="assets/projects/mbta-shutdown-sources.png" target="_blank" rel="noopener noreferrer" aria-label="Open the Data Quality and Sources screenshot at full size">
+                <img src="assets/projects/mbta-shutdown-sources.png" alt="Atlas tables showing reopening comparisons, data-quality checks, source date ranges, and CSV downloads." width="1435" height="932" loading="lazy" decoding="async" />
+              </a>
+              <figcaption><strong>Data Quality and Sources</strong><span>Coverage by source, data-quality checks, and CSV exports</span></figcaption>
+            </figure>
           </section>
           <section class="project-detail__panel">
             <h3>Impact &amp; Conclusion</h3>
@@ -717,33 +718,6 @@
               <div><span>Skills</span><strong>Python, PySpark, PostgreSQL, Streamlit, Podman Compose, ETL Pipelines, Data Quality Validation</strong></div>
             </div>
           </header>
-          <section class="project-gallery" aria-labelledby="nyc-taxi-gallery-title">
-            <h3 id="nyc-taxi-gallery-title">Dashboard Screenshots · September 2026</h3>
-            <figure class="project-poster">
-              <a class="project-poster__link" href="assets/projects/nyc-taxi-overview.png" target="_blank" rel="noopener noreferrer" aria-label="Open the Overview screenshot at full size">
-                <img src="assets/projects/nyc-taxi-overview.png" alt="Dashboard overview with trip count, passenger charges, average reported distance, daily trip counts, and top pickup zones." width="1760" height="872" loading="lazy" decoding="async" />
-              </a>
-              <figcaption><strong>Overview</strong><span>Monthly metrics, daily trips, and busiest pickup zones</span></figcaption>
-            </figure>
-            <figure class="project-poster">
-              <a class="project-poster__link" href="assets/projects/nyc-taxi-zone-maps.png" target="_blank" rel="noopener noreferrer" aria-label="Open the Taxi Zone Maps screenshot at full size">
-                <img src="assets/projects/nyc-taxi-zone-maps.png" alt="Side-by-side Manhattan taxi zone maps showing pickups and drop-offs on the same color scale." width="1785" height="996" loading="lazy" decoding="async" />
-              </a>
-              <figcaption><strong>Taxi Zone Maps</strong><span>Manhattan pickups and drop-offs on a shared scale</span></figcaption>
-            </figure>
-            <figure class="project-poster">
-              <a class="project-poster__link" href="assets/projects/nyc-taxi-trip-patterns.png" target="_blank" rel="noopener noreferrer" aria-label="Open the Trip Patterns screenshot at full size">
-                <img src="assets/projects/nyc-taxi-trip-patterns.png" alt="A weekday-by-hour heatmap, hourly trip totals, a trip duration histogram, and a 24-hour trip clock." width="1808" height="968" loading="lazy" decoding="async" />
-              </a>
-              <figcaption><strong>Trip Patterns</strong><span>Trips by weekday and hour, plus trip duration</span></figcaption>
-            </figure>
-            <figure class="project-poster">
-              <a class="project-poster__link" href="assets/projects/nyc-taxi-fares-and-payments.png" target="_blank" rel="noopener noreferrer" aria-label="Open the Fares and Payments screenshot at full size">
-                <img src="assets/projects/nyc-taxi-fares-and-payments.png" alt="Fares and Payments dashboard filtered to credit card trips, with passenger charges, metered fares, tips, tolls, and MTA tax." width="1801" height="1017" loading="lazy" decoding="async" />
-              </a>
-              <figcaption><strong>Fares and Payments</strong><span>Fare and charge breakdowns for credit card trips</span></figcaption>
-            </figure>
-          </section>
           <section class="project-detail__panel">
             <h3>Project Overview &amp; Description</h3>
             <p>NYC publishes millions of yellow taxi records in monthly Parquet files. This project combines those records with official taxi zone names and boundaries, then serves the processed data through a six-page Streamlit dashboard.</p>
@@ -752,6 +726,12 @@
             <h3>Objective</h3>
             <p>Make published trip data easier to compare across months and quarters while keeping the original source, metric definitions, and excluded records traceable.</p>
           </section>
+          <figure class="project-poster">
+            <a class="project-poster__link" href="assets/projects/nyc-taxi-overview.png" target="_blank" rel="noopener noreferrer" aria-label="Open the Overview screenshot at full size">
+              <img src="assets/projects/nyc-taxi-overview.png" alt="Dashboard overview with trip count, passenger charges, average reported distance, daily trip counts, and top pickup zones." width="1760" height="872" loading="lazy" decoding="async" />
+            </a>
+            <figcaption><strong>Overview</strong><span>September 2026 metrics, daily trips, and busiest pickup zones</span></figcaption>
+          </figure>
           <section class="project-detail__panel">
             <h3>Approach</h3>
             <ul>
@@ -760,6 +740,12 @@
               <li>Build Streamlit views for trip summaries, pickup and drop-off maps, common routes, hourly activity, fares, and comparisons across periods.</li>
             </ul>
           </section>
+          <figure class="project-poster">
+            <a class="project-poster__link" href="assets/projects/nyc-taxi-zone-maps.png" target="_blank" rel="noopener noreferrer" aria-label="Open the Taxi Zone Maps screenshot at full size">
+              <img src="assets/projects/nyc-taxi-zone-maps.png" alt="Side-by-side Manhattan taxi zone maps showing pickups and drop-offs on the same color scale." width="1785" height="996" loading="lazy" decoding="async" />
+            </a>
+            <figcaption><strong>Taxi Zone Maps</strong><span>Manhattan pickups and drop-offs on a shared scale</span></figcaption>
+          </figure>
           <section class="project-detail__panel">
             <h3>Results &amp; Key Findings</h3>
             <ul>
@@ -768,6 +754,18 @@
               <li>Validation excluded 48,224 records (1.24%). The dashboard breaks down those exclusions by reason.</li>
             </ul>
           </section>
+          <figure class="project-poster">
+            <a class="project-poster__link" href="assets/projects/nyc-taxi-trip-patterns.png" target="_blank" rel="noopener noreferrer" aria-label="Open the Trip Patterns screenshot at full size">
+              <img src="assets/projects/nyc-taxi-trip-patterns.png" alt="A weekday-by-hour heatmap, hourly trip totals, a trip duration histogram, and a 24-hour trip clock." width="1808" height="968" loading="lazy" decoding="async" />
+            </a>
+            <figcaption><strong>Trip Patterns</strong><span>Trips by weekday and hour, plus trip duration</span></figcaption>
+          </figure>
+          <figure class="project-poster">
+            <a class="project-poster__link" href="assets/projects/nyc-taxi-fares-and-payments.png" target="_blank" rel="noopener noreferrer" aria-label="Open the Fares and Payments screenshot at full size">
+              <img src="assets/projects/nyc-taxi-fares-and-payments.png" alt="Fares and Payments dashboard filtered to credit card trips, with passenger charges, metered fares, tips, tolls, and MTA tax." width="1801" height="1017" loading="lazy" decoding="async" />
+            </a>
+            <figcaption><strong>Fares and Payments</strong><span>Fare and charge breakdowns for credit card trips</span></figcaption>
+          </figure>
           <section class="project-detail__panel">
             <h3>Impact &amp; Conclusion</h3>
             <p>Each month’s figures can be traced back to the source file and its validation results. The dashboard also identifies which months are included in a quarterly comparison so readers can interpret totals from partially loaded quarters.</p>
