@@ -104,9 +104,7 @@ if (projectFilters) {
   buttons.forEach((button) => {
     const category = button.dataset.projectFilter;
     const label = button.textContent.trim();
-    const matchingCards = cards.filter((card) =>
-      category === "all" || card.dataset.projectCategories?.split(/\s+/).includes(category)
-    );
+    const matchingCards = cards.filter((card) => category === "all" || card.dataset.projectCategory === category);
     const resultCount = `${matchingCards.length} ${matchingCards.length === 1 ? "project" : "projects"}`;
     button.querySelector(".project-filter__count").textContent = matchingCards.length;
 
