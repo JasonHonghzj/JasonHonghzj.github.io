@@ -258,6 +258,17 @@
             </div>
           </article>
 
+          <article class="project-card project-card--lavender reveal" data-project-category="machine-learning">
+            <div class="project-topline"><span>Applied Machine Learning &amp; Consumer Lending</span></div>
+            <img class="project-cover" src="assets/projects/lending-club-cover.webp" alt="AI-generated concept image of a loan analyst’s desk with a scatterplot on a laptop, loan paperwork, and a calculator." width="1536" height="1024" loading="lazy" decoding="async" />
+            <div class="project-copy">
+              <h3>Lending Club Interest Rate Prediction</h3>
+              <p>A machine learning study of historical Lending Club interest rates, with an out-of-time test and a simulator for exploring borrowing costs.</p>
+              <ul><li>Python</li><li>CatBoost</li><li>SHAP</li></ul>
+              <button class="project-link" type="button" data-project-dialog="project-lending-club">View Project <span aria-hidden="true">→</span></button>
+            </div>
+          </article>
+
           <article class="project-card project-card--peach reveal" data-project-category="data-analytics">
             <div class="project-topline"><span>Marketing Analytics &amp; Experimentation</span></div>
             <img class="project-cover" src="assets/projects/marketing-causal-analytics-cover.webp" alt="AI-generated concept image of a promotional clothing email and an experiment chart on a laptop." width="1536" height="1024" loading="lazy" decoding="async" />
@@ -570,6 +581,72 @@
             <a class="project-action project-action--code" href="https://github.com/JasonHonghzj/Email-Rag-Access-Control" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.9c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 0 1.6 1.1 1.6 1.1.9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5A3.9 3.9 0 0 1 6.7 8.7c-.1-.3-.5-1.3.1-2.7 0 0 .9-.3 2.8 1.1a9.6 9.6 0 0 1 5.1 0c2-1.4 2.8-1.1 2.8-1.1.6 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.8c0 3.9-2.4 4.8-4.7 5.1.4.3.7 1 .7 2V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg><span>View Code</span><span aria-hidden="true">↗</span></a>
             <a class="project-action" href="https://github.com/JasonHonghzj/Email-Rag-Access-Control/blob/main/report/main.pdf" target="_blank" rel="noopener noreferrer">Final Report (PDF) <span aria-hidden="true">↗</span></a>
             <a class="project-action" href="https://github.com/JasonHonghzj/Email-Rag-Access-Control/tree/main/evaluation-dashboard#readme" target="_blank" rel="noopener noreferrer">Evaluation Dashboard <span aria-hidden="true">↗</span></a>
+            <button class="project-action" type="button" data-close-dialog data-back-projects><span aria-hidden="true">←</span> Back to Projects</button>
+          </footer>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="project-dialog" id="project-lending-club" aria-labelledby="project-lending-club-title">
+      <div class="project-dialog__shell">
+        <button class="project-dialog__close" type="button" aria-label="Close project details" data-close-dialog>Close <span aria-hidden="true">×</span></button>
+        <div class="project-detail">
+          <header class="project-detail__header">
+            <p class="project-detail__eyebrow">Applied Machine Learning &amp; Consumer Lending</p>
+            <h2 id="project-lending-club-title">Lending Club Interest Rate Prediction</h2>
+            <p class="project-detail__intro">How well can borrower and loan information available at origination predict the interest rate on a Lending Club loan?</p>
+            <div class="project-detail__meta">
+              <div><span>Data</span><strong>Lending Club loans, 2007–2020</strong></div>
+              <div><span>Skills</span><strong>Python, pandas, scikit-learn, Gradient Boosting, SHAP, Chronological Validation</strong></div>
+            </div>
+          </header>
+          <section class="project-detail__panel">
+            <h3>Project Overview &amp; Description</h3>
+            <p>The modeling dataset spans more than 2.9 million historical loans. Inputs include FICO score, annual income, debt-to-income ratio, credit utilization, loan amount, and term. The notebook covers data cleaning, model comparison, error analysis, and a borrower-level rate simulator.</p>
+          </section>
+          <section class="project-detail__panel">
+            <h3>Objective</h3>
+            <p>Estimate historical loan interest rates, measure how well the model generalizes to later loans, and identify which inputs most influence its predictions.</p>
+          </section>
+          <section class="project-detail__panel">
+            <h3>Approach</h3>
+            <ul>
+              <li>Clean invalid values and duplicate loan IDs, then exclude pricing proxies and post-origination fields to prevent data leakage.</li>
+              <li>Compare a mean baseline, Ridge Regression, XGBoost, CatBoost, and LightGBM using chronological training and validation periods. Select the model by validation RMSE and evaluate it on loans issued from June 2019 to September 2020.</li>
+              <li>Examine residuals by interest-rate range and use SHAP to explain the selected model. Run what-if scenarios for changes in borrower and loan inputs.</li>
+            </ul>
+          </section>
+          <section class="project-detail__panel">
+            <h3>Results &amp; Key Findings</h3>
+            <ul>
+              <li>CatBoost achieved the lowest validation RMSE at 3.611 percentage points, closely followed by LightGBM at 3.613.</li>
+              <li>On 458,734 held-out loans, CatBoost achieved a 2.909 percentage-point MAE, a 3.831 percentage-point RMSE, and an R² of 0.413.</li>
+              <li>The model tended to overestimate lower rates and underestimate higher rates. About 17% of holdout predictions missed by more than five percentage points.</li>
+              <li>Loan term, FICO score, issuance time, debt-to-income ratio, and loan purpose ranked highest by mean absolute SHAP value.</li>
+            </ul>
+          </section>
+          <section class="project-gallery" aria-labelledby="lending-club-gallery-title">
+            <h3 id="lending-club-gallery-title">Model Diagnostics &amp; Borrower Scenarios</h3>
+            <figure class="project-poster">
+              <a class="project-poster__link" href="assets/projects/lending-club-residual-diagnostics.png" target="_blank" rel="noopener noreferrer" aria-label="Open the holdout residual diagnostics at full size">
+                <img src="assets/projects/lending-club-residual-diagnostics.png" alt="Charts of CatBoost residuals on held-out loans, including prediction errors across actual interest-rate ranges." width="3133" height="887" loading="lazy" decoding="async" />
+              </a>
+              <figcaption><strong>Holdout Residuals</strong><span>Where CatBoost overestimates and underestimates rates</span></figcaption>
+            </figure>
+            <figure class="project-poster">
+              <a class="project-poster__link" href="assets/projects/lending-club-what-if.png" target="_blank" rel="noopener noreferrer" aria-label="Open the borrower what-if chart at full size">
+                <img src="assets/projects/lending-club-what-if.png" alt="Predicted rates for seven borrower scenarios, compared with a base rate of about 13.2 percent." width="1488" height="882" loading="lazy" decoding="async" />
+              </a>
+              <figcaption><strong>Borrower What-If Analysis</strong><span>How predicted rates change when borrower or loan inputs change</span></figcaption>
+            </figure>
+          </section>
+          <section class="project-detail__panel">
+            <h3>Impact &amp; Conclusion</h3>
+            <p>The simulator translates predicted rates into estimated monthly payments and total interest, making it possible to compare borrowing costs across profiles. The scenarios show how the model responds to changes in its inputs. Predictions near the ends of the rate range carry greater uncertainty.</p>
+          </section>
+          <footer class="project-detail__actions">
+            <a class="project-action project-action--code" href="https://github.com/JasonHonghzj/lending-club-interest-rate-prediction" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.9c-2.8.6-3.4-1.2-3.4-1.2-.5-1.1-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 0 1.6 1.1 1.6 1.1.9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.7-1.4-2.3-.3-4.6-1.1-4.6-5A3.9 3.9 0 0 1 6.7 8.7c-.1-.3-.5-1.3.1-2.7 0 0 .9-.3 2.8 1.1a9.6 9.6 0 0 1 5.1 0c2-1.4 2.8-1.1 2.8-1.1.6 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.8-4.7 5.1.4.3.7 1 .7 2V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg><span>View Code</span><span aria-hidden="true">↗</span></a>
+            <a class="project-action" href="https://github.com/JasonHonghzj/lending-club-interest-rate-prediction/blob/main/lending_club_analysis_v2..ipynb" target="_blank" rel="noopener noreferrer">View Notebook <span aria-hidden="true">↗</span></a>
             <button class="project-action" type="button" data-close-dialog data-back-projects><span aria-hidden="true">←</span> Back to Projects</button>
           </footer>
         </div>
