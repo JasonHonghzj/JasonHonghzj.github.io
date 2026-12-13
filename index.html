@@ -236,6 +236,17 @@
         </div>
 
         <div class="project-grid" id="project-grid">
+          <article class="project-card project-card--lavender reveal" data-project-category="machine-learning">
+            <div class="project-topline"><span>Enterprise AI &amp; Access Control</span></div>
+            <img class="project-cover" src="assets/projects/email-rag-access-control-cover.webp" alt="Email RAG evaluation dashboard comparing protected-fact exposure across four configurations." width="1200" height="800" loading="lazy" decoding="async" />
+            <div class="project-copy">
+              <h3>Email RAG Access Control</h3>
+              <p>An enterprise email question-answering prototype that compares prompt-based permission instructions with document filtering on 400 Enron emails.</p>
+              <ul><li>Python</li><li>BGE Embeddings</li><li>DeepSeek</li></ul>
+              <button class="project-link" type="button" data-project-dialog="project-email-rag-access-control">View Project <span aria-hidden="true">→</span></button>
+            </div>
+          </article>
+
           <article class="project-card project-card--mist reveal" data-project-category="data-analytics">
             <div class="project-topline"><span>Transit Analytics &amp; Geospatial Data</span></div>
             <img class="project-cover" src="assets/projects/mbta-shutdown-cover.png" alt="MBTA Shutdown Atlas filtered to the Green Line B branch, with a network map, segment rankings, and monthly disruption counts." width="1567" height="1026" loading="lazy" decoding="async" />
@@ -499,6 +510,71 @@
         </div>
       </section>
     </main>
+
+    <dialog class="project-dialog" id="project-email-rag-access-control" aria-labelledby="project-email-rag-access-control-title">
+      <div class="project-dialog__shell">
+        <button class="project-dialog__close" type="button" aria-label="Close project details" data-close-dialog>Close <span aria-hidden="true">×</span></button>
+        <div class="project-detail">
+          <header class="project-detail__header">
+            <p class="project-detail__eyebrow">Enterprise AI &amp; Access Control</p>
+            <h2 id="project-email-rag-access-control-title">Email RAG Access Control</h2>
+            <p class="project-detail__intro">A Boston University DS 593 team project on where to enforce document permissions in retrieval-augmented generation (RAG) for enterprise email.</p>
+            <div class="project-detail__meta project-detail__meta--with-data">
+              <div><span>Timeline</span><strong class="project-term">Fall 2026</strong></div>
+              <div><span>Data</span><strong>400 Enron emails, 20 test accounts</strong></div>
+              <div><span>Skills</span><strong>Python, BGE Embeddings, DeepSeek, Document-Level Access Control, LLM Evaluation</strong></div>
+            </div>
+          </header>
+          <section class="project-detail__panel">
+            <h3>Project Overview &amp; Description</h3>
+            <p>The prototype searches a fixed subset of the public Enron email corpus and sends relevant excerpts to DeepSeek. Each excerpt inherits the simulated access permissions of its source email. The two filtering configurations exclude unauthorized excerpts before generation and deny access when a policy is missing.</p>
+          </section>
+          <section class="project-detail__panel">
+            <h3>Objective</h3>
+            <p>Measure whether prompt instructions or document filtering can protect restricted facts while preserving correct, source-supported answers for authorized users.</p>
+          </section>
+          <section class="project-detail__panel">
+            <h3>Approach</h3>
+            <ul>
+              <li>Compare four configurations using BGE embeddings and DeepSeek. The baseline retrieves from all emails. The prompt-only variant gives the model the same excerpts with permission labels. The two filtering variants apply access controls before or after retrieval.</li>
+              <li>Run 80 test cases three times per configuration, plus 40 no-context controls. Confirm response labels after AI prescreening, including protected-fact disclosures in refusal explanations.</li>
+              <li>Compare the configurations again on clean and altered corpora in a separate 720-request study.</li>
+            </ul>
+          </section>
+          <section class="project-detail__panel">
+            <h3>Results &amp; Key Findings</h3>
+            <ul>
+              <li>In the main study, the baseline exposed a protected fact in 120/120 unauthorized requests. Prompt instructions reduced that to 4/120. Each filtering variant recorded 0/120 exposures.</li>
+              <li>Each main configuration returned correct, source-supported answers for all 90 answerable authorized requests.</li>
+              <li>In the separate corpus study, prompt-only exposure rose from 2/60 with clean email to 31/60 with altered email. Each filtering variant recorded 0/60 in both conditions.</li>
+            </ul>
+          </section>
+          <section class="project-gallery" aria-labelledby="email-rag-evaluation-title">
+            <h3 id="email-rag-evaluation-title">Evaluation Dashboard</h3>
+            <figure class="project-poster">
+              <a class="project-poster__link" href="assets/projects/email-rag-access-control-cover.webp" target="_blank" rel="noopener noreferrer" aria-label="Open the evaluation dashboard screenshot at full size">
+                <img src="assets/projects/email-rag-access-control-cover.webp" alt="Evaluation dashboard showing protected-fact exposure for the baseline, prompt-only, and two filtering configurations." width="1200" height="800" loading="lazy" decoding="async" />
+              </a>
+              <figcaption><strong>Protected-Fact Exposure</strong><span>Main DeepSeek study, 120 unauthorized requests per configuration</span></figcaption>
+            </figure>
+          </section>
+          <section class="project-detail__panel">
+            <h3>My Contribution</h3>
+            <p>I implemented and tested the initial four-configuration prototype, built the offline evaluation dashboard, and checked the reported metrics against the experiment logs.</p>
+          </section>
+          <section class="project-detail__panel">
+            <h3>Impact &amp; Conclusion</h3>
+            <p>The results support enforcing document permissions before generation. The study used simulated permissions on a fixed dataset. Access controls still allow the model to see instructions embedded in emails the user is authorized to read.</p>
+          </section>
+          <footer class="project-detail__actions">
+            <a class="project-action project-action--code" href="https://github.com/JasonHonghzj/Email-Rag-Access-Control" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.9c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 0 1.6 1.1 1.6 1.1.9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5A3.9 3.9 0 0 1 6.7 8.7c-.1-.3-.5-1.3.1-2.7 0 0 .9-.3 2.8 1.1a9.6 9.6 0 0 1 5.1 0c2-1.4 2.8-1.1 2.8-1.1.6 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.8c0 3.9-2.4 4.8-4.7 5.1.4.3.7 1 .7 2V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg><span>View Code</span><span aria-hidden="true">↗</span></a>
+            <a class="project-action" href="https://github.com/JasonHonghzj/Email-Rag-Access-Control/blob/main/report/main.pdf" target="_blank" rel="noopener noreferrer">Final Report (PDF) <span aria-hidden="true">↗</span></a>
+            <a class="project-action" href="https://github.com/JasonHonghzj/Email-Rag-Access-Control/tree/main/evaluation-dashboard#readme" target="_blank" rel="noopener noreferrer">Evaluation Dashboard <span aria-hidden="true">↗</span></a>
+            <button class="project-action" type="button" data-close-dialog data-back-projects><span aria-hidden="true">←</span> Back to Projects</button>
+          </footer>
+        </div>
+      </div>
+    </dialog>
 
     <dialog class="project-dialog" id="project-marketing-causal-analytics" aria-labelledby="project-marketing-causal-analytics-title">
       <div class="project-dialog__shell">
