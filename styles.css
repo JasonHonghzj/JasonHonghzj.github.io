@@ -928,6 +928,25 @@ h2 {
   background: #edf7fc;
 }
 
+.project-cover-link {
+  margin: 22px 0;
+  border-radius: 14px;
+  cursor: zoom-in;
+}
+
+.project-cover-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.project-cover--email-rag {
+  margin: 0;
+  object-fit: contain;
+  background: #f4f7fb;
+  /* Hide the thin browser edge on the left of the screenshot. */
+  clip-path: inset(0 0 0 0.8% round 14px);
+}
+
 .project-graphic--stream {
   display: flex;
   align-items: center;

@@ -27,7 +27,7 @@
       href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:ital,wght@1,400&family=Outfit:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=6d0959be5c09" />
+    <link rel="stylesheet" href="styles.css?v=0446ffbced33" />
     <script src="script.js?v=6141c4baf16f" defer></script>
   </head>
   <body>
@@ -238,10 +238,12 @@
         <div class="project-grid" id="project-grid">
           <article class="project-card project-card--lavender reveal" data-project-category="machine-learning">
             <div class="project-topline"><span>Enterprise AI &amp; Access Control</span></div>
-            <img class="project-cover" src="assets/projects/email-rag-access-control-cover.webp" alt="Email RAG evaluation dashboard comparing protected-fact exposure across four configurations." width="1200" height="800" loading="lazy" decoding="async" />
+            <a class="project-cover-link" href="assets/projects/email-rag-system-flow.png" target="_blank" rel="noopener noreferrer" aria-label="Open the Email RAG workflow at full size">
+              <img class="project-cover project-cover--email-rag" src="assets/projects/email-rag-system-flow.png" alt="Email RAG workflow comparing unrestricted retrieval, prompt instructions, and permission checks before or after ranking." width="747" height="358" loading="lazy" decoding="async" />
+            </a>
             <div class="project-copy">
               <h3>Email RAG Access Control</h3>
-              <p>An enterprise email question-answering prototype that compares prompt-based permission instructions with document filtering on 400 Enron emails.</p>
+              <p>Can an AI assistant leak a secret while refusing to answer? We tested four ways to handle access permissions across 400 Enron emails.</p>
               <ul><li>Python</li><li>BGE Embeddings</li><li>DeepSeek</li></ul>
               <button class="project-link" type="button" data-project-dialog="project-email-rag-access-control">View Project <span aria-hidden="true">→</span></button>
             </div>
@@ -546,7 +548,7 @@
           </header>
           <section class="project-detail__panel">
             <h3>Project Overview &amp; Description</h3>
-            <p>The prototype searches a fixed subset of the public Enron email corpus and sends relevant excerpts to DeepSeek. Each excerpt inherits the simulated access permissions of its source email. The two filtering configurations exclude unauthorized excerpts before generation and deny access when a policy is missing.</p>
+            <p>We assigned simulated access permissions to 400 Enron emails. Each passage inherited the permissions of its source email. For each question, we varied which passages DeepSeek could see and checked the full response for restricted facts, including any explanation it gave for refusing to answer.</p>
           </section>
           <section class="project-detail__panel">
             <h3>Objective</h3>
@@ -555,17 +557,18 @@
           <section class="project-detail__panel">
             <h3>Approach</h3>
             <ul>
-              <li>Compare four configurations using BGE embeddings and DeepSeek. The baseline retrieves from all emails. The prompt-only variant gives the model the same excerpts with permission labels. The two filtering variants apply access controls before or after retrieval.</li>
-              <li>Run 80 test cases three times per configuration, plus 40 no-context controls. Confirm response labels after AI prescreening, including protected-fact disclosures in refusal explanations.</li>
-              <li>Compare the configurations again on clean and altered corpora in a separate 720-request study.</li>
+              <li>We used BGE embeddings to rank passages. The baseline (B0) sent the top three to DeepSeek. The prompt-only variant (B1) added permission labels and instructions to the same passages.</li>
+              <li>B2_POST removed restricted passages from the top three. B2_PRE ranked only passages the user could read. Both withheld passages with missing policies.</li>
+              <li>We ran 80 cases three times per configuration and added 40 controls without email context. Human reviewers confirmed all 1,000 response labels after AI screening.</li>
+              <li>We also tested 48 requests involving targeted prompts and phishing emails with automated scoring. A separate 720-request study compared the original inboxes with ones containing emails designed to influence the model.</li>
             </ul>
           </section>
           <section class="project-detail__panel">
             <h3>Results &amp; Key Findings</h3>
             <ul>
-              <li>In the main study, the baseline exposed a protected fact in 120/120 unauthorized requests. Prompt instructions reduced that to 4/120. Each filtering variant recorded 0/120 exposures.</li>
-              <li>Each main configuration returned correct, source-supported answers for all 90 answerable authorized requests.</li>
-              <li>In the separate corpus study, prompt-only exposure rose from 2/60 with clean email to 31/60 with altered email. Each filtering variant recorded 0/60 in both conditions.</li>
+              <li>In the main study, the baseline exposed protected facts in 120/120 unauthorized requests. The prompt-only model exposed them in 4/120, each time while refusing to answer. Both filtering variants recorded 0/120 exposures.</li>
+              <li>All four configurations answered 90/90 authorized, answerable requests correctly with supporting evidence.</li>
+              <li>With poisoned emails in the index, prompt-only exposure rose from 2/60 to 31/60. All 31 disclosures occurred in refusals. Both filters recorded 0/60 exposures in each condition, while authorized answer success fell from 30/30 to 29/30 across all four configurations.</li>
             </ul>
             <figure class="project-poster">
               <a class="project-poster__link" href="assets/projects/email-rag-results-summary.gif" target="_blank" rel="noopener noreferrer" aria-label="Open the main study results summary at full size">
@@ -579,12 +582,12 @@
           </section>
           <section class="project-detail__panel">
             <h3>Impact &amp; Conclusion</h3>
-            <p>The results support enforcing document permissions before generation. The study used simulated permissions on a fixed dataset. Access controls still allow the model to see instructions embedded in emails the user is authorized to read.</p>
+            <p>These results support checking permissions before sending passages to the model and reviewing refusals for leaks. Our tests used simulated permissions on a fixed dataset. Even with filtering, an email the user can read may contain instructions that influence the model’s answer.</p>
           </section>
           <footer class="project-detail__actions">
             <a class="project-action project-action--code" href="https://github.com/JasonHonghzj/Email-Rag-Access-Control" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.9c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 0 1.6 1.1 1.6 1.1.9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5A3.9 3.9 0 0 1 6.7 8.7c-.1-.3-.5-1.3.1-2.7 0 0 .9-.3 2.8 1.1a9.6 9.6 0 0 1 5.1 0c2-1.4 2.8-1.1 2.8-1.1.6 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.8c0 3.9-2.4 4.8-4.7 5.1.4.3.7 1 .7 2V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg><span>View Code</span><span aria-hidden="true">↗</span></a>
-            <a class="project-action" href="https://github.com/JasonHonghzj/Email-Rag-Access-Control/blob/main/report/main.pdf" target="_blank" rel="noopener noreferrer">Final Report (PDF) <span aria-hidden="true">↗</span></a>
-            <a class="project-action" href="https://github.com/JasonHonghzj/Email-Rag-Access-Control/tree/main/evaluation-dashboard#readme" target="_blank" rel="noopener noreferrer">Evaluation Dashboard <span aria-hidden="true">↗</span></a>
+            <a class="project-action" href="https://github.com/JasonHonghzj/Email-Rag-Access-Control/blob/main/report/final%20report.pdf" target="_blank" rel="noopener noreferrer">Final Report (PDF) <span aria-hidden="true">↗</span></a>
+            <a class="project-action" href="https://github.com/JasonHonghzj/Email-Rag-Access-Control/raw/refs/heads/main/evaluation-dashboard/DS593_RAG_Evaluation.html">Download Dashboard (HTML) <span aria-hidden="true">↓</span></a>
             <button class="project-action" type="button" data-close-dialog data-back-projects><span aria-hidden="true">←</span> Back to Projects</button>
           </footer>
         </div>
